@@ -22,7 +22,12 @@ function VendorPage() {
   }
 
   // Each item must know its vendor name, so the cart and orders can use it.
-  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
+  const items = menu.map((item) => ({
+    ...item,
+    vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null, // NEW (Week 7)
+  }))
+
 
   return (
     <section>

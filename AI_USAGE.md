@@ -67,3 +67,22 @@ What I asked: Help me understand and build each Lab 6 file one at a time: the se
 What I kept or changed: I kept the services and hooks structure from the AI. I changed the code to match my own files, for example keeping my addViewed, clearRecent and onView names, and I skipped the CSS because my lecturer said to focus on React.
 
 One thing the AI got wrong: It gave me a VendorPage that did not match my existing files, so I had to fix the imports and props myself.
+
+## Week 7
+
+**Tools used:** Claude.
+
+What I asked:
+- Step-by-step help for Lab 7: user profiles and roles, `RoleRoute`, vendor application and admin approval, the vendor dashboard, and `firestore.rules`.
+- Help fixing import errors, a stuck `vendorOwnerUid: null` on orders, and Rules Playground tests.
+
+What I kept:
+- The `users/{uid}` profile with a `role`, `useSubscription`, `RoleRoute`, the dashboard components, and the rules for users, vendors, menu and orders.
+
+What I changed or checked myself:
+- Removed a wrong `OrderActions` import from `App.jsx` (the path was `../components/...`).
+- Kept my own Header, Recently Viewed and login code and added only the role links and the `vendorOwnerUid` line.
+- Tested each rule in the Rules Playground and in the real app with a student, a vendor and an admin account.
+
+One thing the AI got wrong:
+The first `firestore.rules` it gave me did not include my personal feature's collection, so after I published it, `recent/{uid}` showed "Missing or insufficient permissions" in the console. Any collection without a rule is denied, so I had to add `match /recent/{uid} { allow read, write: if isUser(uid); }` myself. I also learned that an old cart saved in localStorage kept `vendorOwnerUid: null` until I cleared it.
