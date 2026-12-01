@@ -1,6 +1,9 @@
 # Firebase
 Firebase project ID: campuseats-2415599
 
+## Live
+https://campuseats-2415599.web.app
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
