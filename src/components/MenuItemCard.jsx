@@ -1,3 +1,5 @@
+import { memo } from 'react'
+
 function MenuItemCard({ item, onAdd, onView }) {
   return (
     <article
@@ -15,7 +17,7 @@ function MenuItemCard({ item, onAdd, onView }) {
         className="btn"
         disabled={!item.available}
         onClick={(e) => {
-          e.stopPropagation()   // don't count "Add to cart" as a view
+          e.stopPropagation() // don't count Add to cart as a view
           onAdd(item)
         }}
       >
@@ -24,4 +26,5 @@ function MenuItemCard({ item, onAdd, onView }) {
     </article>
   )
 }
-export default MenuItemCard
+
+export default memo(MenuItemCard)
