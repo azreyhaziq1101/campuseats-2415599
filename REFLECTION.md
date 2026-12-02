@@ -63,3 +63,25 @@ In React I only hide the buttons, for example with RoleRoute. But the React code
 My feature (recently viewed)
 
 The data is saved in `recent/{uid}`, one document per user with up to 5 items. The rule only allows the user whose uid matches the document id to read or write it. In the Rules Playground, another user trying to read my list is denied.
+
+## Week 8
+
+1. My tests
+
+**validation.test.js** checks that `validateCheckout` accepts a good order, reports all three errors on an empty form, and rejects a pickup time like 23:15. It would catch me accidentally changing the opening hours or forgetting one of the rules when I edit the form later.
+
+**MenuItemCard.test.jsx** is my component test. It checks that the name and price show as "RM 7.50", that clicking Add to cart calls `onAdd` with the item, that Add to cart does not count as a view, and that a sold out item has a disabled button. The "not a view" test matters most to me because it would catch the bug where I remove `e.stopPropagation()` and every add-to-cart gets saved into Recently viewed.
+
+**ProtectedRoute.test.jsx** mocks `useAuth` so it runs without Firebase. It checks that a guest is sent to /login, that a signed-in user sees the page, and that nothing flashes while `loading` is true. The last one would catch me checking `user` before `loading`, which sends logged-in people to the login page on every refresh.
+
+**features.test.js** tests my personal feature (Recently viewed, digit 9) through the pure function `addToRecent`. It checks newest first, no duplicates, a maximum of 5, and that the original array is not changed. It would catch a list that grows forever or shows the same item twice.
+
+2. Deployment
+
+I first ran `firebase login`, then `firebase init hosting` with public directory `dist` and single-page app set to Yes. After that I ran `npm run build` and `firebase deploy`. For this lab I added a `deploy` script so `npm run deploy` builds and deploys the app and my `firestore.rules` together. My live URL is [https://your-project-id.web.app].
+
+One problem I hit: /orders gave a 404 until the rewrite was in firebase.json, the live site still showed the old version until I rebuilt and pressed Ctrl+Shift+R. I fixed it by Rewrite missing components in firebase.json.
+
+3. One decision I would change
+
+If I started again I would write the logic as a pure function from the beginning, and think about stable props as soon as I used `memo`, not after the Profiler showed me the waste.
