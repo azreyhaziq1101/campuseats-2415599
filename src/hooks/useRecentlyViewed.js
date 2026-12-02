@@ -1,36 +1,46 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { subscribeToRecent, saveRecent } from '../services/recent.js'
+import { addToRecent } from '../features.js'
 import { useAuth } from './useAuth.js'
 
 export function useRecentlyViewed() {
   const { user } = useAuth()
+  const uid = user?.uid
   const [recent, setRecent] = useState([])
 
+  const recentRef = useRef(recent)
   useEffect(() => {
-    if (!user) {
+    recentRef.current = recent
+  }, [recent])
+
+  useEffect(() => {
+    if (!uid) {
       setRecent([])
       return
     }
-    return subscribeToRecent(user.uid, setRecent, (err) => console.error(err))
-  }, [user])
+    return subscribeToRecent(uid, setRecent, (err) => console.error(err))
+  }, [uid])
 
-  function addViewed(item, vendor) {
-    if (!user) return
-    const entry = {
-      id: item.id,
-      name: item.name,
-      price: item.price,
-      vendorId: vendor.id,
-      vendorName: vendor.name,
-    }
-    const next = [entry, ...recent.filter((r) => r.id !== item.id)].slice(0, 5)
-    saveRecent(user.uid, next).catch((err) => console.error(err))
-  }
+  const addViewed = useCallback(
+    (item, vendor) => {
+      if (!uid) return
+      const entry = {
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        vendorId: vendor.id,
+        vendorName: vendor.name,
+      }
+      const next = addToRecent(recentRef.current, entry)
+      saveRecent(uid, next).catch((err) => console.error(err))
+    },
+    [uid]
+  )
 
-  function clearRecent() {
-    if (!user) return
-    saveRecent(user.uid, []).catch((err) => console.error(err))
-  }
+  const clearRecent = useCallback(() => {
+    if (!uid) return
+    saveRecent(uid, []).catch((err) => console.error(err))
+  }, [uid])
 
   return { recent, addViewed, clearRecent }
 }
