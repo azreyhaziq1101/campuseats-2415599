@@ -1,33 +1,22 @@
 import { useState } from 'react'
+import { validateCheckout } from '../validation.js'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
-
-// values in, errors object out. An empty object means the form is valid.
-function validate(values) {
-  const errors = {}
-  if (values.name.trim().length < 3) errors.name = 'Enter your name (at least 3 characters).'
-  if (!values.mahallah) errors.mahallah = 'Choose your mahallah.'
-  if (values.pickupTime < '07:00' || values.pickupTime > '22:00') {
-    errors.pickupTime = 'Pickup time must be between 07:00 and 22:00.'
-  }
-  return errors
-}
 
 function CheckoutForm({ defaultName = '', onPlaceOrder }) {
   const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
 
-  // one handler for every input; the input's name matches a key in values
   function handleChange(event) {
     const { name, value } = event.target
     setValues((prev) => ({ ...prev, [name]: value }))
   }
 
   function handleSubmit(event) {
-    event.preventDefault() // stop the page reloading
-    const found = validate(values)
+    event.preventDefault()
+    const found = validateCheckout(values)
     setErrors(found)
-    if (Object.keys(found).length === 0) onPlaceOrder(values) // no errors: place order
+    if (Object.keys(found).length === 0) onPlaceOrder(values)
   }
 
   return (
