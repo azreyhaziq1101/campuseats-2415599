@@ -1,11 +1,13 @@
 import { NavLink, useNavigate } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
+import { useInstallPrompt } from '../hooks/useInstallPrompt.js'
 
 function Header() {
   const { count } = useCart()
   const { user, role, logout } = useAuth()
   const navigate = useNavigate()
+  const { canInstall, install } = useInstallPrompt()
 
   async function handleLogout() {
     if (user) localStorage.removeItem(`ce-recent-${user.uid}`)
@@ -37,7 +39,8 @@ function Header() {
           </>
         ) : (
           <NavLink to="/login" className="link">Log in</NavLink>
-        )}
+        )},
+        {canInstall && <button type="button" className="link" onClick={install}>Install app</button>}
       </nav>
     </header>
   )

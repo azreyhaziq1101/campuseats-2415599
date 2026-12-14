@@ -98,3 +98,7 @@ What I kept: The `useCallback` and `useMemo` changes in CartProvider, `lazy()` a
 What I changed or added myself: I changed the test button names to match my app, I added the test that Add to cart does not trigger `onView`
 
 One thing the AI got wrong: Its first advice was just to wrap `MenuItemCard` in `memo`. That did not work in my app, because `VendorPage` made a new `items` array and a new `onView` function on every render, and `addViewed` also changed each time. The AI only noticed after I pasted `VendorPage` and `useRecentlyViewed`. The fix needed `useMemo` in VendorPage, `useCallback` for the handler, and a `useRef` inside the hook. I checked the result with the Profiler.
+
+## Week 9 
+
+no AI USAGE
